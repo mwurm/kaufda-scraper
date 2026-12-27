@@ -243,7 +243,7 @@ articles:
           - m und ms
     - Cracker TUC/Wasa:
         multisearch:
-          - Cracker"
+          - Cracker
         match_any:
           - cracker.*(tuc|wasa)
           - (tuc|wasa).*cracker
@@ -252,7 +252,7 @@ articles:
         multisearch:
           - Gin
         match_any:
-          - Alkoholische Getränke
+          - '^[^;]*\bGin\b'  # Produktname oder Beschreibung
     - Augustiner/Tegernseer/Ayinger:
         multisearch:
           - Augustiner
@@ -270,6 +270,7 @@ articles:
     - Wodka:
         match_none:
           - Mischgetränk
+          - Whisk(e)?y
     - Lillet
     - Campari
     - Aperol

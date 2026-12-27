@@ -1,8 +1,7 @@
-
-    <html>
+<html>
     <head>
     <meta charset="UTF-8">
-    
+
     <style>
     button.store {
         padding:8px 14px;
@@ -12,25 +11,25 @@
         background:#f3f3f3;
         cursor:pointer;
     }
-    
+
     button.store.active {
         background:#2b7cff;
         color:white;
         border-color:#2b7cff;
     }
     </style>
-    
+
     <script>
-    
+
     let activeStore = null;
-    
+
     function toggleStore(store) {
         if (activeStore === store) {
             activeStore = null;
         } else {
             activeStore = store;
         }
-    
+
         document.querySelectorAll(".store").forEach(btn=>{
             if(activeStore === btn.dataset.store){
                 btn.classList.add("active");
@@ -38,67 +37,67 @@
                 btn.classList.remove("active");
             }
         });
-    
+
         filterTable();
     }
-    
+
     function filterTable(){
-    
+
         const textFilter =
             document.getElementById("search").value.toLowerCase();
-    
+
         const rows =
             document.querySelectorAll("table tr");
-    
+
         rows.forEach((row,index)=>{
-    
+
             if(index===0) return;
-    
+
             const text =
                 row.innerText.toLowerCase();
-    
+
             let visible = true;
-    
+
             if(textFilter && !text.includes(textFilter)){
                 visible = false;
             }
-    
+
             if(activeStore){
                 if(!text.includes(activeStore.toLowerCase())){
                     visible = false;
                 }
             }
-    
+
             row.style.display = visible ? "" : "none";
         });
     }
-    
+
     </script>
     </head>
     <body style="font-family:Arial;">
         <h2>🛒 Einkaufsübersicht</h2>
-        Für Woche Mo 04.05 bis So 10.05
+        Für Woche Mo 28.12 bis So 03.01
         <br>
-        <small>Erstellt am 29.04.2026 13:55:54.</small>
+        <small>Erstellt am 27.12.2026 14:08:02.</small>
         <br><br>
-        <input 
-            type="text" 
-            id="search" 
-            onkeyup="filterTable()" 
+        <input
+            type="text"
+            id="search"
+            onkeyup="filterTable()"
             placeholder="🔍 Produkt oder Markt suchen..."
             style="padding:8px;width:300px;font-size:16px;"
         >
         <br><br>
-    <button class='store' data-store='REWE' onclick="toggleStore('REWE')">REWE</button>
-<button class='store' data-store='ALDI SÜD' onclick="toggleStore('ALDI SÜD')">ALDI SÜD</button>
-<button class='store' data-store='EDEKA' onclick="toggleStore('EDEKA')">EDEKA</button>
-<button class='store' data-store='NETTO MARKEN-DISCOUNT' onclick="toggleStore('NETTO MARKEN-DISCOUNT')">NETTO MARKEN-DISCOUNT</button>
-<button class='store' data-store='LIDL' onclick="toggleStore('LIDL')">LIDL</button>
-<button class='store' data-store='PENNY' onclick="toggleStore('PENNY')">PENNY</button>
+    <button class='store' data-store='REWE' onclick="toggleStore(this.dataset.store)">REWE</button>
+<button class='store' data-store='ALDI SÜD' onclick="toggleStore(this.dataset.store)">ALDI SÜD</button>
+<button class='store' data-store='EDEKA' onclick="toggleStore(this.dataset.store)">EDEKA</button>
+<button class='store' data-store='NETTO MARKEN-DISCOUNT' onclick="toggleStore(this.dataset.store)">NETTO MARKEN-DISCOUNT</button>
+<button class='store' data-store='LIDL' onclick="toggleStore(this.dataset.store)">LIDL</button>
+<button class='store' data-store='PENNY' onclick="toggleStore(this.dataset.store)">PENNY</button>
 
     <br><br>
     <a href="index.html">➡️ aktuelle Woche</a> <a href="index-nextweek.html">➡️ nächste Woche</a>
-    
+
 <h3>Fleisch🥩</h3>
 <table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
             <tr style="background:#f2f2f2;">
@@ -112,59 +111,474 @@
 </tr>
 
                         <tr>
+                            <td><strong>Burger</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/a0909c79-33aa-4723-8073-817790197476/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 ALDI SÜD</strong><br>
+            Chicken Burger<br>
+            7.24€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/2a636af7-ed48-4c14-ab2a-d9b58008a1bf/main.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 REWE</strong><br>
+            Butcher&#x27;s Smash Burger Patties<br>
+            14.98€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/689d3414-3a81-45dc-8ad2-ae4aeb832b2c/c77c2c87-60cb-466c-8bd3-a3e2605d261b.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 REWE</strong><br>
+            Butcher’s Wagyu Beef Burger Patties<br>
+            21.70€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/dde467a7-ea67-4b51-a86a-d1502844196f/5bf806c3-e68b-4d8c-a27b-3286cf4b462e.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ EDEKA</strong><br>
+            True Wilderness Dry Aged Burger<br>
+            83.28€/kg
+
+
+        </div>
+    </td><td></td><td></td>
+                        </tr>
+
+                        <tr>
                             <td><strong>Cevapcici</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/e0dedabb-9300-489f-b2c3-39b40c95904c/main.jpg" style="width:160px;border-radius:8px;"><br>
+            <img src="https://content-media.bonial.biz/7e486fbf-d896-4624-914a-1f6eb8749075/d8c331e9-8e54-4d64-a52b-16b29a93b29f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
             <strong>🥇 Lidl</strong><br>
-            8.74€/kg
-            
-            <br>
+            Cevapcici<br>
+            7.49€/kg
+
+
         </div>
     </td><td></td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>Chorizo</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/37474c65-ba51-49dc-af2e-f80ef769ab76/446da77a-f059-40dd-a50d-48bea3eb0a2f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 REWE</strong><br>
+            El Pozo Chorizo extra pikante<br>
+            1.59€
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
                         <tr>
                             <td><strong>Dorade</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/9b726650-414c-4294-b216-5113ebbc95f5/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            9.99€/kg ❄️
-            
-            <br>4-5 Stück
+            <img src="https://content-media.bonial.biz/9598c97d-1125-423f-8133-f264e722c87f/540a717d-c59f-4564-ba16-6f4960780a1f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            Dorade „Royal“<br>
+            1.49€
+
+
         </div>
     </td><td></td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
                         <tr>
                             <td><strong>Hackfleisch Rind</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/c583a6ae-7167-4db8-9d91-cbd0d3ea52d5/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            10.39€/kg
-            
-            <br>Tiefpreis Garantie
+            <img src="https://content-media.bonial.biz/7b801dba-08c3-40c9-8e84-9149110f12d9/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 ALDI SÜD</strong><br>
+            Rinder-Hackfleisch<br>
+            8.99€/kg ⚖️
+
+
         </div>
-    </td><td></td><td></td><td></td><td></td><td></td>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3212af07-f07e-4669-a20a-7b4a9c5b1c63/339660cc-7e38-46ef-8a58-cd576e46e66e.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Lidl</strong><br>
+            METZGERFRISCH Frisches Rinder-Hackfleisch<br>
+            9.38€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
                         <tr>
                             <td><strong>Hackfleisch gemischt</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/c0e8e643-720a-40a1-8307-1820dc7478cf/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            7.86€/kg
-            
-            <br>
+            <img src="https://content-media.bonial.biz/d8d0ac6a-974a-4cd5-80a5-228dd0e40d83/8e931f20-6f5d-4089-8524-8346fcc864ad.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Gut Ponholz Hackfleisch gemischt<br>
+            6.66€/kg ⚖️
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3759eb1e-f442-40ab-b798-701646918ab5/c98c5c31-707d-4f8f-b055-2c36fd5b9925.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            MÜHLENHOF Frisches Hackfleisch, gemischt<br>
+            6.98€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/c7eb290a-c9cd-430c-9ae8-54346413c22a/a7b12fe0-5c50-477f-8e0f-614d9beba22d.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 EDEKA</strong><br>
+            Hackfleisch<br>
+            0.99€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/613bcdf3-d62c-449d-bb5a-915b750eb286/d7953e1f-5fa5-4910-a9fa-8d7796bab9cb.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Lidl</strong><br>
+            Metzgerfrisch Frisches Hackfleisch Light<br>
+            6.49€
+
+
+        </div>
+    </td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Lamm</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/dc0af80b-7935-46fa-b560-bfb9e8afeaec/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 ALDI SÜD</strong><br>
+            Fontänen-Batterie „Colour Beast“<br>
+            3.99€/Stück
+            <br>📆Di 29.12 - Sa 02.01
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/da9ad611-af45-4508-addb-2faa3c8765ef/8f4aa76f-ae3b-41f0-b01c-8f57815b2c8e.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 REWE</strong><br>
+            Lamm-Lachs natur<br>
+            3.29€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/32782269-3efe-4615-bf69-ee1016fb4aca/e37f663c-15e9-4db7-82c8-50fccbd1d9a6.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 Lidl</strong><br>
+            Sansibar Deluxe Medaillons vom Salzwiesenlamm<br>
+            4.49€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/a2d70e5d-1147-401b-825b-94994739de08/4285bce5-6cf4-4d29-ac33-88f252a63add.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Lidl</strong><br>
+            Deluxe Lammlachse<br>
+            6.99€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/6c936822-ca26-4e66-9ab0-19e937fd2d40/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ ALDI SÜD</strong><br>
+            Lammfell-Boots<br>
+            24.99€
+
+            <br>Je Paar
+        </div>
+    </td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Rinderfilet</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/0e476806-c28a-4a40-b61e-8892c80d4f14/b5ced1b4-e721-4253-95c8-05c583f277bc.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 REWE</strong><br>
+            Rinder-Filet<br>
+            4.99€
+
+
         </div>
     </td><td></td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>Rindergulasch</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d6ca5cdc-acf9-42f8-821c-e15d5c04dfed/f1136f33-9662-427e-b2f5-30a21a985f26.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Gut Ponholz Gulasch vom Rind<br>
+            11.98€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Rinderhüftsteak</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3cba5069-aa03-47b5-b0a8-290619454e2e/75c2ca33-5bed-463e-a598-3e723673025c.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 REWE</strong><br>
+            Rindersteakhüfte<br>
+            2.99€
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Rinderroulade</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/5e9ec90b-c630-4c85-be99-1d82c9f79d36/fcc4fd4a-3113-4935-b097-2ed5fa1a5c68.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Lidl</strong><br>
+            DULANO Delikatess Filetroulade XXL<br>
+            11.45€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1a922129-8e12-4ce8-9de1-bdcdc83a5ae2/9def0875-3348-40d2-b353-44e921fc01de.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Netto Marken-Discount</strong><br>
+            Rouladen vom Rind<br>
+            14.90€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/42c5c41b-df97-453e-8092-a95e56cd83a7/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 ALDI SÜD</strong><br>
+            Rouladen<br>
+            15.49€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/12105cf3-3cd3-46d2-ab44-a609be6df843/f2c7a4e6-1d5a-46c6-a528-dd8c1abccf7c.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Lidl</strong><br>
+            Metzgerfrisch Rinder-Rouladen<br>
+            14.99€
+
+
+        </div>
+    </td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Roastbeef</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d8fe6a9d-f3ef-4bf7-ba16-468f49b5f3a4/b4b23a76-1e20-4b83-b74e-10cee89e2be4.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            Jungbullen-Roastbeef<br>
+            2.49€
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Schweinefilet</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/ad9e5cee-3f93-4044-8d9c-7fccaac3643a/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 ALDI SÜD</strong><br>
+            Schweinefilet<br>
+            7.59€/kg ⚖️
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d02be76b-3b2a-4605-9667-fc01e53b2622/81525db5-1a8f-4200-a06f-4b0c05aee94e.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            TILLMAN&#x27;S Schweinefilet<br>
+            7.98€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3d2f8c42-957e-41d8-afac-d0077c57448f/d9af2984-1b35-43d0-96fe-9cc8699ed86d.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 REWE</strong><br>
+            MEAT classic Schweinefilet<br>
+            12.84€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/2a636af7-ed48-4c14-ab2a-d9b58008a1bf/main.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ REWE</strong><br>
+            Butcher&#x27;s Smash Burger Patties<br>
+            14.98€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/89037bf3-fbd8-40b4-8885-286e6f7ff9cb/4b76dee9-d0a1-4d2f-981d-033f17369913.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ EDEKA</strong><br>
+            Schweinefilet<br>
+            0.88€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/96ff18c2-1a2f-4a7b-8597-82d2292b1b9e/53c137fb-b640-4e86-9aa0-cd6eb7832f6c.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ REWE</strong><br>
+            Schweine-Filet<br>
+            0.88€
+
+
+        </div>
+    </td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Schweinegulasch</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/e53f06f2-76f7-44b8-917c-56ef6b1cb22e/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 ALDI SÜD</strong><br>
+            Gulasch<br>
+            6.24€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3dd77971-4fb6-46f6-af5c-92a5454d5209/2458f641-6221-457f-82b9-262ad5d7cfcf.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 EDEKA</strong><br>
+            Schweine-Schnitzel<br>
+            0.55€
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Weißwurst</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/93f7c414-e71e-49a5-9412-ee1b18906c6b/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 ALDI SÜD</strong><br>
+            Münchner Weißwurst<br>
+            2.00€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3d93d18e-a0d9-468d-b5f7-3f998ba5821d/5f2369ce-994b-4a3d-993d-a7769bda3014.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            Zimmermann Münchner Weißwurst<br>
+            7.48€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/60a1e84a-06fc-4430-ac73-5b4b77174a92/164a5126-a909-40ca-949e-a9d07859d701.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 Netto Marken-Discount</strong><br>
+            Hofmaier Münchner Weißwurst<br>
+            8.30€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/b5032a85-8a4f-4d6f-8429-75798a69ce44/2dcc277a-ea4c-4394-8500-96a9218df500.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ EDEKA</strong><br>
+            Münchner Weißwurst<br>
+            0.79€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/fd98da61-7ba5-4dea-9d3e-d410581fe3ff/a374c749-c469-4ae7-b3d3-9c16f0fb0fcc.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ REWE</strong><br>
+            Schelkopf GQB Münchner Weißwurst<br>
+            1.19€
+
+
+        </div>
+    </td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Wiener</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/61fbc055-aa6b-450c-865f-3b86e100a010/3f3f3d2f-5741-48d4-9cb8-e6de7eb53d78.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Hofmaier Wiener Würstchen<br>
+            6.23€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/b248dfcb-b1c3-4f68-8ec0-4b58c5cd5b43/5aacd5c8-0d79-4641-b222-aed88c587863.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            KOTTMAYR Wiener<br>
+            9.95€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/6683bdaf-2dfa-43ef-8331-c6c6022a1f10/bb0aec60-453a-4c32-a0f5-e6b9010a35ee.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 Penny</strong><br>
+            MÜHLENHOF XXL Delikatess Wiener Würstchen<br>
+            4.99€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/63b90594-adee-4fae-a430-196b18ef3bcc/e116352d-7584-469a-bf79-ecfa7801cc9f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ EDEKA</strong><br>
+            Wiener Würstchen<br>
+            0.89€
+
+
+        </div>
+    </td><td></td><td></td>
+                        </tr>
+
             </table>
-        
+
 <h3>Geflügel🍗</h3>
 <table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
             <tr style="background:#f2f2f2;">
@@ -181,18 +595,124 @@
                             <td><strong>Hähnchenbrustfilet</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/128b1ceb-0c87-4fa4-8c24-d39caec54f8d/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            8.66€/kg
-            
-            <br>
+            <img src="https://content-media.bonial.biz/675fed9c-8db0-49f1-ae59-922402cd0a03/6ebcf60e-a872-44f0-ad63-1f7c2abecaeb.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Hähnchen-Raclette<br>
+            9.48€/kg ⚖️
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/35e1a630-b98e-4326-9347-4e63f31be332/3b2732d9-ff9c-4b9f-966d-5e7ad57a2f69.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Netto Marken-Discount</strong><br>
+            Gut Ponholz Hähnchen-Fondue<br>
+            9.97€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/584a4a70-a4b5-49df-8f52-efd575790cb9/e0d2c3d6-c353-4124-b3ed-ebdeed369194.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 Lidl</strong><br>
+            Herta Finesse<br>
+            13.90€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/ffd3b5ba-17be-42b9-aeda-a9d2354f7f6e/1c1792e6-f6a8-4c1e-91a3-5aab9fea226a.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Netto Marken-Discount</strong><br>
+            HOFMAIER Hähnchenbrustfilet<br>
+            13.90€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/552e68fe-3064-40a7-92e8-ad43b913f802/8882ef76-c789-4e85-a759-026e590a8cf8.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ REWE</strong><br>
+            Mais-hähnchenbrustfilet<br>
+            1.49€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/4d7c2ba3-76c6-4390-a7a5-4f0e1de0953a/4d69e5e5-15a7-43aa-acd3-5d531a3ebe2b.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ Netto Marken-Discount</strong><br>
+            Gut Ponholz Hähnchen-Brustfilet<br>
+            8.19€
+
+
+        </div>
+    </td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Hähnchengeschnetzeltes</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d44b01f2-8f29-464c-9c59-c501b9416e42/6fcdc9b3-5a93-45d2-a514-0173179ed830.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Gut Ponholz Hähnchen-Geschnetzeltes<br>
+            9.48€/kg ⚖️
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/ba5cb0f6-5979-430e-b0c0-b5b1700c873d/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 ALDI SÜD</strong><br>
+            Hähnchen-Geschnetzeltes<br>
+            9.48€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Putengeschnetzeltes</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/9b64cf01-ef20-4756-bd88-159a861e3d3f/a3c1d071-9975-416f-aab9-fc28d6363ccb.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Penny</strong><br>
+            MÜHLENHOF Frisches Puten-Geschnetzeltes<br>
+            8.73€/kg
+
+
         </div>
     </td><td></td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>Putenschnitzel</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/852a0125-7702-4a1b-9d5c-aa4e36551022/f81f3b9a-335d-4c32-9da6-24cb65f827e1.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Lidl</strong><br>
+            Frische Puten-Brustschnitzel<br>
+            9.38€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/a2eaaf1f-d27c-4d63-88bf-c312a32d634a/461b1f79-a4d0-427b-bf4f-1f6878f4c977.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 EDEKA</strong><br>
+            Puten-Schnitzel<br>
+            1.11€
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
+                        </tr>
+
             </table>
-        
-<h3>Fisch & Meeresfrüchte🐟</h3>
+
+<h3>Fisch &amp; Meeresfrüchte🐟</h3>
 <table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
             <tr style="background:#f2f2f2;">
                 <th>Produkt</th>
@@ -208,87 +728,128 @@
                             <td><strong>Lachs geräuchert</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/a7207032-70db-48d6-a805-66dd0adfe7e5/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            21.45€/kg 🔥
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
+            <img src="https://content-media.bonial.biz/a6418d22-5e0c-4f8e-ae40-e231b82d2cd7/7a7414c3-87b3-461b-91e8-3b6ab7d9ee16.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            GUT &amp; GÜNSTIG Norwegischer Räucher-Lachs<br>
+            18.45€/kg 🔥
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/5fef92a6-49dd-4c30-8e42-de56f201ead0/main.jpg" style="width:160px;border-radius:8px;"><br>
+            <img src="https://content-media.bonial.biz/60e8ed37-946d-40e1-a3d2-80a55be7d4f8/21425b99-fe6a-4894-96a6-6717f8356c8f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
             <strong>🥈 Lidl</strong><br>
-            27.67€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
+            DELUXE Schottischer Räucherlachs<br>
+            26.63€/kg
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/623b025c-fe5d-4ba5-aa9d-91f90ef0aeaf/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥉 Lidl</strong><br>
-            39.90€/kg 🌱
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
+            <img src="https://content-media.bonial.biz/22757d17-b138-400d-8901-d673e2fa6e3a/6d5e3db9-0fbb-4780-a575-b7e4c26fc842.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 REWE</strong><br>
+            Krone Schottischer Räucherlachs<br>
+            35.90€/kg
+
+
         </div>
-    </td><td></td><td></td><td></td>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/98bdf7db-ee87-4c59-ad73-8fbef1cf3086/0dea8447-dcd1-4abd-883f-693933ef6f12.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ EDEKA</strong><br>
+            Friedrichs Kodiak Wildlachs geräuchert<br>
+            62.38€/kg
+
+
+        </div>
+    </td><td></td><td></td>
                         </tr>
-                    
+
                         <tr>
                             <td><strong>Lachsfilet</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/283f5962-a3f2-4b2e-876d-cacb6308157f/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            18.98€/kg ⚖️
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
+            <img src="https://content-media.bonial.biz/fb5700ef-fa12-4a88-93ef-9993178ac8c7/bf870dc1-6c83-4a78-9525-7ce45fd3925a.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            deutschesee Lachs-Filetportionen<br>
+            31.22€/kg
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/afef20aa-f374-4175-83bc-efe91614faf0/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥈 Lidl</strong><br>
-            19.30€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
+            <img src="https://content-media.bonial.biz/990ecdf0-1c9d-461c-bc9f-46ebe04255f4/3dc76314-8677-480a-8d19-cc2c356d8547.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 EDEKA</strong><br>
+            Lachsfilet<br>
+            2.22€
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/5ff79674-9b6b-4df9-b5c6-4b2b435e027a/main.jpg" style="width:160px;border-radius:8px;"><br>
+            <img src="https://content-media.bonial.biz/02f00386-bd16-46eb-872d-e9a6f6e5e1f3/36fe403b-c62c-41bf-a62e-f9c49da5770f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
             <strong>🥉 Lidl</strong><br>
-            19.96€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br> 
+            FISCHERSTOLZ Norwegische Lachsfilet-Portionen<br>
+            15.99€
+
+
         </div>
-    </td><td>
-        <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/1a532061-d38e-4d9f-9997-c38732b04e55/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>4️⃣ Lidl</strong><br>
-            20.86€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
-        </div>
-    </td><td>
-        <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/d92adfd5-e2da-4900-bf8f-4a43fb515814/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>5️⃣ Lidl</strong><br>
-            21.06€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
-        </div>
-    </td><td>
-        <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/1094abc0-2eee-4612-9608-cdb30062dc94/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>6️⃣ Lidl</strong><br>
-            25.31€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
-        </div>
-    </td>
+    </td><td></td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>Thunfisch</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/7dd434b9-e6ab-4708-9951-3ce5b281e578/743f2ea4-c64b-4d6c-ad84-a4e653670d54.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Penny</strong><br>
+            BERIDA Thunfischfilets<br>
+            5.08€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/857d0f6f-a46c-429e-be42-c5bcfd713e5d/acc5bf28-4e65-48b0-96fc-f6ec96e9d1b9.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            SAUPIQUET Thunfisch-Salat<br>
+            11.44€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/b72788ae-abf2-4d4e-a8ea-31eb590a681f/05b5a4a8-40b0-4690-ae9b-5d057d1abf75.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 EDEKA</strong><br>
+            Saupiquet Thunfisch in Sonnenblumenöl<br>
+            16.36€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/07b94158-cc78-4392-8ef0-5c42ebb934f3/2d10915f-ef47-4034-8cfb-4a808bb2d2ec.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Lidl</strong><br>
+            Fischerstolz MSC Thunfisch Filetportionen<br>
+            22.45€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/b9a7baa3-9628-44ed-89d5-574f65e90543/bc91a1fc-f273-4985-96c7-3c2bd8753279.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ REWE</strong><br>
+            followfood Thunfisch Filets<br>
+            23.25€/kg
+
+
+        </div>
+    </td><td></td>
+                        </tr>
+
             </table>
-        
-<h3>Obst & Gemüse🍎🫑</h3>
+
+<h3>Feinkost🫒</h3>
 <table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
             <tr style="background:#f2f2f2;">
                 <th>Produkt</th>
@@ -301,33 +862,265 @@
 </tr>
 
                         <tr>
-                            <td><strong>Erdbeeren</strong></td>
+                            <td><strong>Barilla Pasta</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/519abb94-667d-4ad3-80f1-05a97c3be1a7/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            0.00€/kg
-            
-            <br>Tages-aktueller Preis
+            <img src="https://content-media.bonial.biz/169aa076-9a4e-4963-8fac-74783135786a/829eb509-2923-46c1-8e83-264c766cfb3e.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Penny</strong><br>
+            Barilla Pasta<br>
+            1.58€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/b71920ed-1404-41c3-82ba-f1fdbc170da6/831ee37b-7be3-4ddc-b93f-51f64d6ef2ff.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 EDEKA</strong><br>
+            Barilla Collezione<br>
+            2.58€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Maultaschen</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/f3184375-1330-400d-93c4-864e3e5be132/4e7d494a-10c8-4696-86d8-564663036d05.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Penny</strong><br>
+            SETTELE Maultaschen<br>
+            5.63€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/7bb101ca-6e11-4bd6-a16b-ed01400fb0cc/7c45241e-8109-4548-b1f4-819fde752d15.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 EDEKA</strong><br>
+            Settele Original schwäbische Maultaschen<br>
+            5.97€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Olivenöl</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/7bb431c3-a10a-4ed8-95a5-4646e257d632/06a64286-d1bf-4a02-89fd-c0bd41de59da.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            BioBio Olivenöl<br>
+            8.60€/l 🌱
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/cfe7983f-e040-4251-94e1-3997e75724c6/832f9374-65d2-4f39-8824-3626af45b5a9.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Netto Marken-Discount</strong><br>
+            Zeus Griechisches natives Olivenöl<br>
+            9.98€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/35a78b08-f833-43da-b08b-579651a1145d/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 ALDI SÜD</strong><br>
+            Natives Olivenöl Extra<br>
+            10.65€/l
+
+            <br>Natives Olivenöl Extra
+        </div>
+    </td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Senf Händlmaier/Develey/Kühne</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d8ab9e42-e439-4425-941f-c05f918b1680/main.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Penny</strong><br>
+            HÄNDLMAIER Mittelscharfer Senf<br>
+            3.96€/l
+
+
         </div>
     </td><td></td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
+            </table>
+
+<h3>Obst &amp; Gemüse🍎🫑</h3>
+<table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
+            <tr style="background:#f2f2f2;">
+                <th>Produkt</th>
+            <th>🥇 Platz 1</th>
+<th>🥈 Platz 2</th>
+<th>🥉 Platz 3</th>
+<th>4️⃣ Platz 4</th>
+<th>5️⃣ Platz 5</th>
+<th>6️⃣ Platz 6</th>
+</tr>
+
+                        <tr>
+                            <td><strong>Ananas</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/2636f65a-e7b5-4311-a406-9e0c3bd36a82/bb1d589e-bc4d-4de8-8de6-b30f30a06266.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Lidl</strong><br>
+            Ananas<br>
+            1.29€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/f18e56b7-a778-4ad5-a371-f725e86c87dc/a250108d-7fd7-41d4-b361-df06d754c5cd.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 REWE</strong><br>
+            REWE To go Sweet Ananas Würfel<br>
+            8.95€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Avocado</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/72d162fe-66b0-43e7-bef2-0dbb48bef6e9/0e3c3497-914a-4fc3-a725-08b47134182b.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            GENUSS WELT Dip<br>
+            6.45€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/38f5d557-f965-440c-ac9e-91cab52fb450/da46003e-c70e-48aa-bcd1-321eaaa27b25.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 REWE</strong><br>
+            REWE Beste Wahl Guacamole<br>
+            9.45€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/25a95369-bac3-45b5-a1e5-66b9364b3487/6c048305-597e-496f-8da4-c2d8a7feaa82.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 REWE</strong><br>
+            Hass<br>
+            0.88€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/52034128-2120-4aab-bf92-09fdc8db4774/c16756de-4e00-473a-bcaf-a88a419b5c1d.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Netto Marken-Discount</strong><br>
+            Chiquita Avocado<br>
+            0.99€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/540603f8-a9ac-4c4c-aa77-05e3c12f9003/7f77c5f1-514c-4755-ab4b-596189ef634c.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ Penny</strong><br>
+            Best Moments Essreife Avocado<br>
+            1.49€
+
+
+        </div>
+    </td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Erdbeeren</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/b589565c-7d11-4c1b-aaa8-689c2ed3b10e/530ac31a-424d-4af4-8832-96ada7d91623.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            EDEKA Erdbeeren<br>
+            7.96€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Heidelbeeren</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1ff9d9df-3d0e-472a-8403-43f676474795/6dfa9b45-b731-43a3-ad98-f13ba3d5025c.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Heidelbeeren<br>
+            13.30€/kg 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/8f1ce24d-9bbc-4d8f-98cf-938f51f1ecac/dc8593d2-bbbf-48c3-8bb4-25bf8372ff0f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 EDEKA</strong><br>
+            Bio-Heidelbeeren<br>
+            19.92€/kg 🌱
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Himbeeren</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/a59725e4-da24-4502-bc43-12bd06ab1eb3/858c5bec-9e7c-49e2-a3c9-18e8e53e2f03.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Driscoll&#x27;s Himbeeren<br>
+            13.52€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Maracuja</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/bb3797c7-43ec-434c-820c-b33e00d34259/e7ede45a-a965-49e5-abb4-410eb3aaef62.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            albi Fruchtsaft<br>
+            1.11€ – 2.49€
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
                         <tr>
                             <td><strong>Spargel</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/6d987155-a484-4d49-9114-0774b9fa1243/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            0.00€/kg
-            
-            <br>Tages aktueller Tiefpreis
+            <img src="https://content-media.bonial.biz/da2a841c-3b95-4c1a-b9fc-047e991421a4/c8f69cd5-0777-48ab-acc1-2a26b688750d.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            Maggi Buchstaben Suppe<br>
+            0.69€
+
+
         </div>
     </td><td></td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
             </table>
-        
+
 <h3>Milchprodukte🧀</h3>
 <table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
             <tr style="background:#f2f2f2;">
@@ -344,41 +1137,260 @@
                             <td><strong>Butter</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/da576690-fabe-459c-bb1e-cd82dc31a4b0/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            4.20€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
+            <img src="https://content-media.bonial.biz/7234a398-0ca5-4fa6-a6b6-2547a2485fb7/eba04386-2b03-4f4b-b829-18405d3f223f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Gutes Land Butter süßrahm<br>
+            3.40€/kg
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/f82790b6-8113-4c1d-b877-0c0236a5e120/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥈 Lidl</strong><br>
-            4.98€/kg
-            
-            <br>
+            <img src="https://content-media.bonial.biz/bb0f7597-11bc-43e1-8ce7-362f7e4643c7/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 ALDI SÜD</strong><br>
+            Butter Genuss<br>
+            3.96€/kg
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/98cf4a48-cdb1-4295-bf3d-dc59657edd9c/main.jpg" style="width:160px;border-radius:8px;"><br>
+            <img src="https://content-media.bonial.biz/06efbcaf-8d5b-43d9-9715-324089c6b965/d6d6331f-3301-4b4e-aeee-a07aaf84806a.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
             <strong>🥉 Lidl</strong><br>
-            5.56€/kg
-            
-            <br>
+            Kerrygold extra XXL<br>
+            4.63€/kg
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/bc54f298-82c4-4896-9cb0-2d7485c37ae8/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>4️⃣ Lidl</strong><br>
-            7.56€/kg
-            <br>📆Mo 30.03 - Do 31.12
-            <br>
+            <img src="https://content-media.bonial.biz/990701d6-c155-42b4-9f34-8846658aeb08/57c60444-01a8-4735-84c4-71f3d8f7aa6f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Penny</strong><br>
+            Goldsteig Butter<br>
+            4.76€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1bae9847-36e4-4627-a3e1-ac958d286236/d6fa3e7f-1e64-4901-ab00-a5939353d613.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ Lidl</strong><br>
+            Arla Kaergarden Butter<br>
+            5.56€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/22f91281-ec22-462a-9eec-be11dd9e6b9b/02bd5a13-077e-44b5-8259-4604b0c84d88.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ Penny</strong><br>
+            KERRYGOLD Extra<br>
+            5.73€/kg
+
+
+        </div>
+    </td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Käsefavoriten hart</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1b5fb98a-f81d-4491-8c1f-090453d7098e/63a41bce-04a6-4337-8f38-c8fed06d66a0.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Lidl</strong><br>
+            DELUXE Käsefondue<br>
+            11.23€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/2cde683f-9952-4004-a85e-8032929ab22b/a0081e59-75be-4396-837c-1d70bef264d7.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Netto Marken-Discount</strong><br>
+            Appenzeller Käsefondue<br>
+            12.48€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/65ff13b5-6c0b-4a57-8dce-359a13828ef6/f1f5a4ec-e216-400d-88bd-11b5524ddffd.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 EDEKA</strong><br>
+            Appenzeller<br>
+            1.99€
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/8b1ea556-b83c-4798-b3f5-b5b35a7b21a4/4e8fefba-c8fc-48e3-a000-f1aa2d9aa519.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ EDEKA</strong><br>
+            Andechser Natur Bio-Bergkäse<br>
+            1.99€ 🌱
+
+
         </div>
     </td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>Käsefavoriten weich</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d005980a-5bb1-4cea-8661-0a017913ecd0/2bb7d7a8-3cc8-41b8-9b1f-d877dca37db1.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            Le Rustique Raclette l&#x27;Originale<br>
+            8.98€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/bad54f87-f8c7-4725-a4cd-bc9dd95e74dc/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 ALDI SÜD</strong><br>
+            Raclette-Käse<br>
+            9.98€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/361599bd-2baa-4690-a5c7-1c6a78414e1e/ed72ee6c-75c7-4c60-a2b5-f4f7caed339d.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 REWE</strong><br>
+            Le Rustique Raclette ohne Rinde<br>
+            12.33€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/e5090428-7739-4439-9abb-063240988485/2fb60628-1eec-4b95-be7c-71e20be4f2ce.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Netto Marken-Discount</strong><br>
+            Le Rustique Raclette Platte<br>
+            14.27€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/ee9f897f-886d-40b2-8a26-fe47ab9e528c/e856e104-6197-4ba3-b829-56682156dd1b.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ Penny</strong><br>
+            LE RUSTIQUE Käsescheiben<br>
+            21.52€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/923bf145-276a-4217-81aa-25762248aebb/4914f5f7-4082-4e6a-aabd-14c9c0df4de8.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ REWE</strong><br>
+            Chaumes<br>
+            1.79€
+
+
+        </div>
+    </td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Skyr</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/4e807bf2-8712-404a-b514-0dfa9a219d67/50d6e9d8-3a26-4404-9f8f-61f00c1dc057.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            Bergader Almzeit Minitorte<br>
+            11.27€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
             </table>
-        
+
+<h3>Süßwaren🍫</h3>
+<table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
+            <tr style="background:#f2f2f2;">
+                <th>Produkt</th>
+            <th>🥇 Platz 1</th>
+<th>🥈 Platz 2</th>
+<th>🥉 Platz 3</th>
+<th>4️⃣ Platz 4</th>
+<th>5️⃣ Platz 5</th>
+<th>6️⃣ Platz 6</th>
+</tr>
+
+                        <tr>
+                            <td><strong>Milka Tafel</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/5515226d-323c-4650-afc6-093f95071b23/d0dd6ee6-0538-4f31-b137-1e4946d206c3.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Penny</strong><br>
+            Milka Schokolade<br>
+            8.33€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Nutella</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d7811122-ca44-43d3-a8a7-c28470b867a1/cdf8d394-9b0d-4a02-88d4-a8da371286b8.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Lidl</strong><br>
+            Nutella<br>
+            7.02€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/f4605311-c746-43ab-b9e0-61e61d7e6a0d/3598e12b-f3ed-489f-9a5c-8fa5050ff9f0.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 REWE</strong><br>
+            Nutella Plant Based<br>
+            8.54€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d32e58e5-47c1-4852-8799-bdcb674fd3a8/7cd893ac-fdd3-4e94-9eac-979e04461344.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 Netto Marken-Discount</strong><br>
+            Kinder Bueno Eisbecher<br>
+            8.77€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d312f287-509a-4d24-b44c-47bde395f0aa/5ba50ac5-979c-4711-a5a5-c0b8fd564603.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Lidl</strong><br>
+            Nutella B-ready<br>
+            16.32€/kg
+
+
+        </div>
+    </td><td></td><td></td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Toffifee</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3cf1aabf-737d-4f3c-add5-8c4f3bf570bd/b0ae74dc-69a9-4ab2-9a32-2219bfb291d5.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 REWE</strong><br>
+            Storck Toffifee<br>
+            7.92€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
+            </table>
+
 <h3>Sonstiges</h3>
 <table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
             <tr style="background:#f2f2f2;">
@@ -392,28 +1404,44 @@
 </tr>
 
                         <tr>
-                            <td><strong>Magnum Eis</strong></td>
+                            <td><strong>Cracker TUC/Wasa</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/75bc6830-56ba-423e-9ca3-05ac95c98a68/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            4.53€/l 🔥 ❄️
-            
-            <br>Entspricht -44/Stk.
+            <img src="https://content-media.bonial.biz/390307db-9c53-4282-b9e7-2666d5ad6d5a/03419359-11c3-47e9-9fa6-91d87b3ef9d6.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            LU TUC Cracker<br>
+            6.97€/kg 🔥
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/6d7b7490-6fe5-437c-b931-1dd05c025523/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥈 Lidl</strong><br>
-            19.56€/l ❄️
-            
-            <br>
+            <img src="https://content-media.bonial.biz/fe2bdc33-d751-481b-bcfe-81b82fbef94d/4b7f5f27-e57e-430c-8276-76572849612c.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 REWE</strong><br>
+            Tuc Cracker<br>
+            8.90€/kg
+
+
         </div>
     </td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>m&amp;m&#x27;s</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/184d604c-cfc9-490f-8396-a07f6848903d/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 ALDI SÜD</strong><br>
+            M&amp;M&#x27;s<br>
+            10.08€/kg
+
+
+        </div>
+    </td><td></td><td></td><td></td><td></td><td></td>
+                        </tr>
+
             </table>
-        
+
 <h3>Getränke🍻</h3>
 <table border="1" cellpadding="10" cellspacing="0" style="border-collapse:collapse;">
             <tr style="background:#f2f2f2;">
@@ -430,67 +1458,326 @@
                             <td><strong>Aperol</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/507643c6-a27a-44b0-a63f-8f2a3660ab72/main.jpg" style="width:160px;border-radius:8px;"><br>
+            <img src="https://content-media.bonial.biz/c259dd15-4d69-4d25-a48d-1d7bcf2c643f/main.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
             <strong>🥇 Lidl</strong><br>
-            2.52€/l 🔥
-            
-            <br>
+            ALLINI Bitterol Spritz<br>
+            4.65€/l 🔥
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/6b8e615c-3059-4dc7-bc6b-0e42961efbc1/main.jpg" style="width:160px;border-radius:8px;"><br>
+            <img src="https://content-media.bonial.biz/d25599a5-b22c-464f-acea-f8d20d3463d0/8d86c704-dbf0-4fcb-9c51-7d29f4ff092f.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
             <strong>🥈 Lidl</strong><br>
-            4.15€/l
-            
-            <br>
+            BITTEROL Aperitivo<br>
+            6.41€/l
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/95ed9167-e4cd-4f0d-a598-9048f7ae7b00/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥉 Lidl</strong><br>
-            11.65€/l
-            
-            <br>
+            <img src="https://content-media.bonial.biz/ac9bc38a-604c-457f-b174-6f5746519ebd/922cf57b-6b5a-4075-a1f9-61a623a21aa7.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 Netto Marken-Discount</strong><br>
+            Aperol Aperitivo<br>
+            12.69€/l
+
+
         </div>
-    </td><td></td><td></td><td></td>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/0df045e2-be00-48b1-b2a9-56be7839d9ef/4769670b-833e-4748-9e64-cc2391719fe3.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Penny</strong><br>
+            APEROL Aperitivo<br>
+            12.69€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/b4f343ea-67ee-4208-9c0c-e9b96eba7597/0c90b8e5-c3ae-4da0-ad8d-06ce8c9b1e69.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ EDEKA</strong><br>
+            Aperol italienischer Aperitif<br>
+            14.27€/l
+
+
+        </div>
+    </td><td></td>
                         </tr>
-                    
+
                         <tr>
-                            <td><strong>Campari</strong></td>
+                            <td><strong>Augustiner/Tegernseer/Ayinger</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/06b0b966-3a38-4a61-9179-baed03cf35ac/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥇 Lidl</strong><br>
-            15.70€/l
-            
-            <br>
+            <img src="https://content-media.bonial.biz/a930e988-06eb-492c-abbf-70229da3c474/7872e0db-1e2d-460e-a319-17b2f8aec206.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Penny</strong><br>
+            Augustiner Münchner Hell<br>
+            1.70€/l
+
+
         </div>
     </td><td></td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>Bier</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/74cf02c3-e78a-40ea-ba11-39a376b449aa/d314b8ab-0fe8-4843-9030-bf65b1640b2d.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Lidl</strong><br>
+            Perlenbacher Pils XXL<br>
+            0.82€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d5afeb55-782d-43fa-94f4-d77675b4accb/5b9d6017-db5b-4a59-965f-a7757868e8ad.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            5,0 Original<br>
+            0.98€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/e205628d-6a03-43f1-bb24-c51dcf6159da/e30c4459-6bda-45de-8e8a-cdb3367e0ced.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 REWE</strong><br>
+            Beck&#x27;s Pils<br>
+            1.00€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/5d26f795-77db-42cb-b98d-61f1c35c31ca/d15b9074-6e46-4967-a7af-388237efbcf3.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Netto Marken-Discount</strong><br>
+            Weiss Blau Bavaria Helles Vollbier<br>
+            1.00€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/711a605b-c4c4-4c47-93e7-b68036f2a574/f0355cd9-877a-48bb-ac84-039ae2f4deef.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ Penny</strong><br>
+            PAULANER Spezi<br>
+            1.00€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/c9264d03-9ba3-4009-a08b-95c892de7b27/1c8f6e29-a141-4489-af4c-8f3e44dcc418.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ EDEKA</strong><br>
+            Beck&#x27;s<br>
+            1.10€/l
+
+
+        </div>
+    </td>
+                        </tr>
+
                         <tr>
                             <td><strong>Gin</strong></td>
                             <td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/8fb37efb-cb40-4b4f-b01e-fb778deb5a3b/main.jpg" style="width:160px;border-radius:8px;"><br>
+            <img src="https://content-media.bonial.biz/1a84b948-931c-442d-a328-3a9c462c56a6/main.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
             <strong>🥇 Lidl</strong><br>
-            14.98€/l 🔥
-            
-            <br>
+            Schwarzwald Gin &amp; Tonic<br>
+            5.12€/l 🔥
+
+
         </div>
     </td><td>
         <div style="text-align:center;">
-            <img src="https://content-media.bonial.biz/68278bb1-facb-4c86-8984-cb3f135a5062/main.jpg" style="width:160px;border-radius:8px;"><br>
-            <strong>🥈 Lidl</strong><br>
-            22.90€/kg
-            
-            <br>
+            <img src="https://content-media.bonial.biz/51c7237c-93c0-4906-a927-8016afa46875/b377fe6a-d46f-4cab-ada6-3302002e6900.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Netto Marken-Discount</strong><br>
+            HENLEY Gin<br>
+            9.27€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/7654257a-a7a6-42b4-9d07-34bb85140bb6/cf3ba848-3d47-4747-9fde-316866f77a27.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 Lidl</strong><br>
+            CASTELGY London Dry Gin<br>
+            9.27€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1f1b7e4b-f79e-4df7-a4c7-782204623133/26c0264b-0733-4035-9088-dd6192de5e95.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ Lidl</strong><br>
+            Gordon&#x27;s Gin<br>
+            14.27€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1530f505-edec-49c7-a1a6-2bc302f5c91b/437ee8b8-74cf-4f9e-88dc-85b8700b97a3.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ EDEKA</strong><br>
+            Henderson London Dry Gin<br>
+            15.70€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/d2ce4739-99d0-4824-9627-c009bd58735b/b514c9dd-f372-43d2-9633-716d70533a1e.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ Netto Marken-Discount</strong><br>
+            Tanqueray London Dry Gin<br>
+            19.99€/l
+
+
+        </div>
+    </td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Jever Fun</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/bfb868da-3ab1-49f7-a231-ed9569dcff8d/20cb981c-4ac6-4f13-959b-508cb5175196.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Jever Fun Alkoholfrei<br>
+            1.20€/l 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/92e38089-64df-42c7-8dfb-cbfe304c87aa/1e35dd25-127c-4d43-9c76-91df70d46f23.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            Jever Fun<br>
+            1.58€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1d5dec3d-2452-490c-a3fd-db81bcb66df0/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 ALDI SÜD</strong><br>
+            Tischleuchte<br>
+            4.99€/Stück
+            <br>📆Sa 02.01 - Sa 02.01
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/5d858aef-d874-4108-9118-084b9154c8a4/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ ALDI SÜD</strong><br>
+            Chipsfrisch Ungarisch<br>
+            5.67€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/1bc1d1e7-e5ef-44d3-b0f2-c43543db6395/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ ALDI SÜD</strong><br>
+            Snack-Spezialitäten<br>
+            8.25€/kg
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/74e32037-1a2d-415f-beaa-2aa49911e594/main.jpg" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ ALDI SÜD</strong><br>
+            Intense Chips<br>
+            10.82€/kg
+
+
+        </div>
+    </td>
+                        </tr>
+
+                        <tr>
+                            <td><strong>Lillet</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/3f42b5f7-0981-4a96-913f-ffb5427a7a53/d0c863ed-ce5b-4bc6-b1f2-7f6a65f96686.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 Netto Marken-Discount</strong><br>
+            Lillet Berry Spritz<br>
+            7.06€/l 🔥
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/ee990e17-7153-4db8-a18a-75f70b0a1ce3/253f8531-97bf-4b06-ad51-01db3b157fa9.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 EDEKA</strong><br>
+            Lillet<br>
+            11.65€/l
+
+
         </div>
     </td><td></td><td></td><td></td><td></td>
                         </tr>
-                    
+
+                        <tr>
+                            <td><strong>Wodka</strong></td>
+                            <td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/9762078d-47c8-4bd8-a8ea-45e35357c5e3/695d1e3f-9c7b-4544-b13b-8273d1647c71.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥇 EDEKA</strong><br>
+            Bacardi mixed with Coca-Cola<br>
+            6.03€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/a8c9e432-db5f-4d5d-aac6-ebc99ff98792/111bb833-ba1f-45a2-aaaa-ac157c3cdb14.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥈 Penny</strong><br>
+            Smirnoff Ice<br>
+            7.13€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/12df8daf-325b-46f9-90c7-cd0f31d23ecc/3c40e1df-6188-4668-9e77-7001d6a800a4.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>🥉 EDEKA</strong><br>
+            Captain Morgan<br>
+            7.96€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/19417656-3387-408b-9fc7-de35c2c9a66a/b7682110-7e54-4928-9dfa-b95d7d388c11.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>4️⃣ EDEKA</strong><br>
+            Gorbatschow Wodka<br>
+            8.56€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/faa86da4-60f0-435f-9ab9-9e594628acc7/47785e6e-ab90-4d2c-b8f0-c59a4efed83e.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>5️⃣ REWE</strong><br>
+            Gorbatschow Wodka Original<br>
+            8.56€/l
+
+
+        </div>
+    </td><td>
+        <div style="text-align:center;">
+            <img src="https://content-media.bonial.biz/54700196-42c9-4092-94b7-22df04b4dd23/4ddd7481-1ef5-4c07-8a68-581902004168.jpg?impolicy=SEO-offer-normal" alt="" style="width:160px;border-radius:8px;"><br>
+            <strong>6️⃣ Netto Marken-Discount</strong><br>
+            Gorbatschow Wodka<br>
+            8.56€/l
+
+
+        </div>
+    </td>
+                        </tr>
+
             </table>
-        
+
     </body>
     </html>
-    
